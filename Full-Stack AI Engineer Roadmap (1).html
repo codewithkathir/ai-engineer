@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Full-Stack AI Engineer Roadmap</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f6fb;--s:#fff;--s2:#eef1f8;--t:#14182b;--m:#5b6480;--bd:#dfe4f0;--a:#4f46e5;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1120;--s:#171b30;--s2:#1f2440;--t:#eef0fb;--m:#9aa3c2;--bd:#2a3052;--a:#818cf8;--on:#0e1120;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1120;--s:#171b30;--s2:#1f2440;--t:#eef0fb;--m:#9aa3c2;--bd:#2a3052;--a:#818cf8;--on:#0e1120;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:20px 14px;background:var(--s);border-right:1px solid var(--bd);overflow:auto}
+.logo{font-weight:800;font-size:17px;display:flex;gap:8px;align-items:center;margin:0 8px 18px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--a);display:grid;place-items:center;color:var(--on);font-style:normal}
+aside a{display:block;padding:8px 10px;border-radius:8px;color:var(--m);text-decoration:none;font-size:14px}
+aside a:hover{background:var(--s2);color:var(--t)}
+main{padding:24px;max-width:1200px;width:100%}
+h1{margin:0 0 4px;font-size:26px}h2{margin:36px 0 14px;font-size:20px}
+.sub{color:var(--m);margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.card{background:var(--s);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:26px}.stat span{color:var(--m);font-size:13px}
+.bar{height:10px;border-radius:9px;background:var(--s2);overflow:hidden}
+.bar div{height:100%;background:var(--a);width:0;transition:width .4s}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button{border:1px solid var(--bd);background:var(--s);color:var(--t);padding:6px 12px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px}
+.tabs button.on{background:var(--a);color:var(--on);border-color:var(--a)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.wk{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.wk svg{width:100%;height:auto;display:block;background:linear-gradient(135deg,var(--s2),var(--bd))}
+.wk .in{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{font-size:12px;font-weight:700;color:var(--c)}
+.wk h3{margin:0;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--s2);border-radius:6px;padding:2px 8px;font-size:12px;color:var(--m)}
+.proj{font-size:13px;color:var(--m);flex:1}
+.wk label{display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer;padding-top:8px;border-top:1px solid var(--bd)}
+.wk.done{outline:2px solid var(--c)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd)}th{color:var(--m);font-weight:600}
+.wrap{overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.stack .card b{display:block}.stack .card span{font-size:12px;color:var(--m)}
+ol,ul{margin:6px 0;padding-left:20px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#4f46e5 60%,#60a5fa);color:#fff;border-radius:20px;padding:28px;margin-bottom:6px}.hero h1{font-size:28px;line-height:1.25}.hero p{margin:6px 0 0;opacity:.92}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pills span{background:rgba(255,255,255,.18);border-radius:99px;padding:4px 12px;font-size:13px}
+.card{transition:transform .15s,box-shadow .15s}.wk:hover,.ph:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(79,70,229,.18)}
+aside a:hover{background:var(--a);color:var(--on)}.card.stat{border-top:4px solid var(--a)}
+.ph{display:flex;flex-direction:column;gap:8px}.ph h3{margin:0;font-size:16px}.ph ul{font-size:13px;color:var(--m);margin:0}.ms{background:var(--s2);border-left:4px solid var(--c);padding:8px 10px;border-radius:8px;font-size:13px}.note{margin-top:14px;border-left:4px solid var(--a)}
+button.theme{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));border:1px solid var(--bd);background:var(--s);color:var(--t);border-radius:99px;padding:8px 14px;cursor:pointer;font:inherit}
+@media(max-width:800px){.app{grid-template-columns:1fr}aside{position:static;height:auto;display:flex;gap:4px;overflow-x:auto;padding:10px;border:0;border-bottom:1px solid var(--bd)}.logo{display:none}aside a{white-space:nowrap}main{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+<div class="logo"><i>AI</i>AI Engineer</div>
+<a href="#overview">Overview</a><a href="#roadmap">16-week roadmap</a><a href="#phases">Phases &amp; milestones</a><a href="#stack">Tech stack</a><a href="#daily">Daily schedule</a><a href="#lesson">Lesson format</a><a href="#week1">Week 1 plan</a><a href="#rules">Learning rules</a>
+</aside>
+<main>
+<section id="overview">
+<div class="hero"><h1>Full-Stack Developer → Full-Stack AI Engineer</h1><p>Taught like an engineer who already knows web development (HTML, CSS, JS, TypeScript, React, Node.js, MySQL, deployment). The focus is AI, LLMs, agent architecture, practical development and production deployment.</p><div class="pills"><span>16 weeks</span><span>~190 hours</span><span>2 hrs/day</span><span>6 days/week</span><span>🎯 Final outcome: build and deploy your own AI-powered product</span></div></div>
+<div class="stats">
+<div class="card stat"><b>16</b><span>Weeks</span></div>
+<div class="card stat"><b>7</b><span>Phases</span></div>
+<div class="card stat"><b id="dn">0/16</b><span>Weeks completed</span></div>
+<div class="card stat"><b id="pc">0%</b><span>Overall progress</span></div>
+</div>
+<div class="card"><div class="bar"><div id="pb"></div></div></div>
+</section>
+
+<section id="roadmap">
+<h2>Roadmap tracker</h2>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="phases">
+<h2>Phases, practical work &amp; milestones</h2>
+<div class="grid" id="phg"></div>
+</section>
+
+<section id="stack">
+<h2>Technology stack</h2>
+<div class="stack">
+<div class="card"><b>TypeScript</b><span>Primary language</span></div>
+<div class="card"><b>Node.js</b><span>AI backend and APIs</span></div>
+<div class="card"><b>OpenAI API</b><span>First model provider</span></div>
+<div class="card"><b>Mastra / Agents SDK</b><span>Agent development</span></div>
+<div class="card"><b>MySQL + pgvector</b><span>App data and vector search</span></div>
+<div class="card"><b>React / Next.js</b><span>Frontend</span></div>
+<div class="card"><b>Docker + AWS</b><span>Deployment</span></div>
+</div>
+<p class="sub">Studied at the right stage: MCP, LangGraph, Langfuse and other tools.</p>
+</section>
+
+<section id="daily">
+<h2>Daily two-hour schedule</h2>
+<div class="card wrap"><table>
+<tr><th>Duration</th><th>Activity</th></tr>
+<tr><td>20 min</td><td>Learn concepts</td></tr>
+<tr><td>30 min</td><td>Understand architecture</td></tr>
+<tr><td>50 min</td><td>Write TypeScript code</td></tr>
+<tr><td>15 min</td><td>Exercises</td></tr>
+<tr><td>5 min</td><td>Revision and notes</td></tr>
+</table></div>
+<p class="sub">Sunday: revision, project completion and weekly assessment.</p>
+</section>
+
+<section id="lesson">
+<h2>How every lesson works</h2>
+<div class="stack" id="lessons"></div>
+<p class="sub">Ask for Tanglish explanations whenever a concept is difficult.</p>
+</section>
+
+<section id="week1">
+<h2>Week 1 — detailed plan</h2>
+<div class="card wrap"><table>
+<tr><th>Day</th><th>Learning topic</th><th>Practical output</th></tr>
+<tr><td>1</td><td>AI vs ML vs Deep Learning vs GenAI</td><td>Understand the AI landscape</td></tr>
+<tr><td>2</td><td>What is an LLM?</td><td>Understand LLM architecture</td></tr>
+<tr><td>3</td><td>Tokens, context windows, embeddings</td><td>Tokenisation experiments</td></tr>
+<tr><td>4</td><td>How ChatGPT generates responses</td><td>Understand inference</td></tr>
+<tr><td>5</td><td>Prompt engineering and system prompts</td><td>Build prompt examples</td></tr>
+<tr><td>6</td><td>AI model APIs</td><td>First TypeScript AI integration</td></tr>
+<tr><td>7</td><td>Revision and assessment</td><td>Mini project: AI chatbot (TypeScript + Node.js)</td></tr>
+</table></div>
+</section>
+
+<section id="rules">
+<h2>Three learning rules</h2>
+<div class="two">
+<div class="card"><b>1. Understand, don’t copy</b><br><span class="sub">Know why the code works.</span></div>
+<div class="card"><b>2. Fundamentals first</b><br><span class="sub">Don’t jump into frameworks early.</span></div>
+<div class="card"><b>3. Build weekly</b><br><span class="sub">Ship something practical every week.</span></div>
+</div>
+<div class="card note"><b>Remember:</b> you don’t need to master every AI framework to become an AI Engineer. Understanding agent architecture and building reliable systems matters much more.</div>
+</section>
+</main>
+</div>
+<button class="theme" id="th">Theme</button>
+
+<script>
+const P=[["Phase 1 · AI & LLM fundamentals",250],["Phase 2 · LLM engineering",210],["Phase 3 · Agent engineering",230],["Phase 4 · RAG & knowledge",190],["Phase 5 · Advanced agents",270],["Phase 6 · Production AI",200],["Phase 7 · Your AI product",280]];
+const PH=[["Understand how modern AI systems work internally.",["Connect an LLM API using TypeScript","Build a simple AI chatbot","Generate structured JSON responses","Handle API errors and token usage"],"You can integrate an AI model into a Node.js application."],["Learn to build reliable AI-powered applications.",["AI assistant that calls external APIs","Weather or currency assistant","Database-connected AI assistant"],"Your AI application can do more than generate text."],["Build AI agents from scratch.",["Personal AI assistant","Research agent","Database management agent"],"Build an agent that receives a goal, chooses tools and completes tasks."],["Give AI access to external knowledge and documents.",["PDF question-answering system","Company knowledge assistant","Document search application"],"Build an AI assistant that answers questions using your own documents."],["Learn how production-level agent systems are designed.",["Multi-agent research system","AI software development assistant","Multiple agents collaborating on a task"],"Design and implement a multi-agent workflow."],["Make AI applications reliable, secure and scalable.",["Evaluate agent responses","Monitor execution and token usage","Handle failures and unexpected tool calls","Deploy an AI application"],"Deploy a production-style AI application."],["Build a complete product.",["Product architecture","React / Next.js frontend","Node.js / TypeScript backend","AI agent integration","Database and knowledge storage","Authentication and user management","Billing or usage limits","Deployment and monitoring"],"A working AI SaaS MVP that you can demonstrate to users."]];
+const W=[
+[0,"AI, ML, DL, GenAI & LLM architecture",["Tokens","Context windows","LLM internals"],"Concept map of the AI landscape"],
+[0,"Prompting, model APIs & structured output",["System prompts","Temperature","JSON outputs"],"TypeScript chatbot with error and token handling"],
+[1,"Function calling & tools",["Tools","API integration","Structured data"],"Weather or currency assistant"],
+[1,"Streaming, history & cost",["Streaming","Context management","Cost optimisation"],"Database-connected AI assistant"],
+[2,"What is an agent?",["Agent loop","Tool decisions","Execution"],"Agent loop built from scratch"],
+[2,"Memory, state & planning",["Memory","Retries","Human approval"],"Personal AI assistant"],
+[2,"Agent frameworks",["OpenAI Agents SDK","Mastra","LangGraph concepts"],"Research agent and database agent"],
+[3,"Embeddings & vector search",["Embeddings","Vector databases","Semantic search"],"Document search application"],
+[3,"RAG architecture",["Chunking","Retrieval","Reranking"],"PDF Q&A and company knowledge assistant"],
+[4,"MCP & tool integrations",["MCP","External tools","Interoperability"],"AI software development assistant"],
+[4,"Multi-agent systems",["Supervisor agents","Delegation","Collaboration"],"Multi-agent research system"],
+[4,"Workflows & orchestration",["Agent workflows","Orchestration","Human-in-the-loop"],"Agents collaborating on one task"],
+[5,"Testing, evals & monitoring",["Evaluations","Tracing","Guardrails"],"Evaluate agent responses and token usage"],
+[5,"Security & deployment",["Auth & permissions","Docker","AWS"],"Deploy a production-style AI app"],
+[6,"Product build I",["Architecture","React / Next.js","Auth & users"],"Frontend, backend, agent and database"],
+[6,"Product build II & launch",["Billing / usage limits","Deployment","Monitoring"],"Working AI SaaS MVP to demo"]];
+const R=(x,y,w,h,f,o=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${f}" opacity="${o}"/>`;
+const C=(x,y,r,f,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}"/>`;
+const L=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="currentColor" stroke-width="2" opacity=".35"/>`;
+const A=[
+c=>[40,90,140,60,160].map((x,i)=>L(x,25+i*0,x,25)).join("")+[30,70,110,150].map(x=>C(x,25,8,c)).join("")+[30,70,110,150].map(x=>C(x,55,8,c,.7)).join("")+[50,100,150].map(x=>C(x,85,8,c,.45)).join("")+L(30,25,70,55)+L(70,55,100,85)+L(110,25,110,55)+L(150,55,150,85),
+c=>R(15,15,110,26,c,.9)+R(75,50,110,26,c,.45)+`<text x="25" y="95" font-size="16" fill="${c}" font-family="monospace">{ "ok": true }</text>`,
+c=>R(12,35,52,36,c,.9)+C(100,53,20,c,.5)+R(136,35,52,36,c,.9)+L(64,53,80,53)+L(120,53,136,53),
+c=>[150,110,170,80,130].map((w,i)=>R(14,12+i*19,w,12,c,1-i*.15)).join(""),
+c=>C(100,55,32,"none")+`<circle cx="100" cy="55" r="32" fill="none" stroke="${c}" stroke-width="6" stroke-dasharray="40 20"/>`+C(100,23,7,c)+C(132,55,7,c,.7)+C(100,87,7,c,.5)+C(68,55,7,c,.3),
+c=>[0,1,2].map(i=>R(50,12+i*30,100,22,c,1-i*.3)).join("")+C(64,23,4,"#fff")+C(64,53,4,"#fff")+C(64,83,4,"#fff"),
+c=>R(14,12,80,40,c)+R(106,12,80,40,c,.6)+R(14,62,172,36,c,.35),
+c=>[[30,30],[48,45],[40,70],[120,30],[135,50],[150,38],[110,85],[130,80],[160,90]].map(([x,y],i)=>C(x,y,6,c,i<3?1:i<6?.65:.4)).join(""),
+c=>R(10,30,40,50,c)+[0,1,2].map(i=>R(70,18+i*28,30,20,c,.6)).join("")+R(125,30,65,50,c,.9)+L(50,55,70,55)+L(100,55,125,55),
+c=>L(100,55,35,25)+L(100,55,165,25)+L(100,55,35,85)+L(100,55,165,85)+C(100,55,18,c)+[[35,25],[165,25],[35,85],[165,85]].map(([x,y])=>C(x,y,10,c,.55)).join(""),
+c=>R(75,8,50,22,c)+L(100,30,50,60)+L(100,30,150,60)+R(25,60,50,22,c,.6)+R(125,60,50,22,c,.6),
+c=>R(8,40,40,28,c)+`<polygon points="100,30 126,55 100,80 74,55" fill="${c}" opacity=".6"/>`+R(150,40,40,28,c)+L(48,54,74,54)+L(126,54,150,54),
+c=>[30,55,40,75,62].map((h,i)=>R(18+i*34,100-h,22,h,c,.4+i*.12)).join("")+`<path d="M20 20 l10 10 l18 -18" stroke="${c}" stroke-width="4" fill="none"/>`,
+c=>`<path d="M55 60a22 22 0 0 1 8-42a30 30 0 0 1 58 6a20 20 0 0 1 4 36z" fill="${c}" opacity=".5"/>`+R(70,70,60,28,c),
+c=>R(15,10,170,90,c,.25)+R(15,10,170,16,c)+R(25,36,50,56,c,.6)+R(85,36,90,24,c,.8)+R(85,68,90,24,c,.45),
+c=>`<polyline points="15,95 60,70 100,78 150,35 188,15" fill="none" stroke="${c}" stroke-width="5"/>`+C(188,15,8,c)+R(15,95,174,4,c,.3)];
+const art=(i,c)=>`<svg viewBox="0 0 200 110" role="img" aria-label="Illustration for week ${i+1}" fill="none">${A[i](c)}</svg>`;
+let S={},f=-1;
+try{S=JSON.parse(localStorage.getItem("air")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("air",JSON.stringify(S))}catch(e){}};
+function draw(){
+ const n=W.filter((_,i)=>S[i]).length;
+ dn.textContent=n+"/16";pc.textContent=Math.round(n/16*100)+"%";pb.style.width=n/16*100+"%";
+ phg.innerHTML=PH.map((p,i)=>{const ws=W.map((w,j)=>[w,j]).filter(x=>x[0][0]==i).map(x=>x[1]);const d=ws.filter(j=>S[j]).length;const c=`hsl(${P[i][1]} 70% 45%)`;return`<article class="card ph" style="--c:${c}"><span class="tag">${P[i][0]} · Week${ws.length>1?"s "+(ws[0]+1)+"–"+(ws[ws.length-1]+1):" "+(ws[0]+1)}</span><h3>${p[0]}</h3><div class="bar"><div style="width:${d/ws.length*100}%;background:var(--c)"></div></div><span class="sub">${d}/${ws.length} weeks done</span><b>Practical work</b><ul>${p[1].map(x=>`<li>${x}</li>`).join("")}</ul><div class="ms">🏁 Milestone: ${p[2]}</div></article>`}).join("");
+ tabs.innerHTML=["All",...P.map((p,i)=>"Phase "+(i+1))].map((t,i)=>`<button class="${f==i-1?"on":""}" data-f="${i-1}">${t}</button>`).join("");
+ grid.innerHTML=W.map((w,i)=>{if(f>=0&&w[0]!=f)return"";const c=`hsl(${P[w[0]][1]} 70% 55%)`;
+ return`<article class="card wk ${S[i]?"done":""}" style="--c:${c}">${art(i,c)}<div class="in"><span class="tag">${P[w[0]][0]} · Week ${i+1}</span><h3>${w[1]}</h3><div class="chips">${w[2].map(t=>`<span>${t}</span>`).join("")}</div><div class="proj">Project: ${w[3]}</div><label><input type="checkbox" data-i="${i}" ${S[i]?"checked":""}> Mark week complete</label></div></article>`}).join("");
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){f=+b.dataset.f;draw()}});
+document.addEventListener("change",e=>{if(e.target.dataset.i!==undefined){S[e.target.dataset.i]=e.target.checked;save();draw()}});
+lessons.innerHTML=["What","Why","How","Example","Code","Exercise","Interview","Project"].map((t,i)=>`<div class="card"><b>${i+1}. ${t}</b><span>${["Simple English","Why it exists","Architecture & workflow","Real-world case","TypeScript","Solve independently","Technical questions","Apply it"][i]}</span></div>`).join("");
+th.onclick=()=>{const d=document.documentElement,dark=getComputedStyle(d).colorScheme==="dark";d.dataset.theme=dark?"light":"dark"};
+draw();
+</script>
+</body>
+</html>
